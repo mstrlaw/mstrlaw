@@ -530,6 +530,26 @@
         "progress_timestamp": 1795841848
       }
     ],
+    "30": [
+      {
+        "id": 2061150100,
+        "url": "https://shifter.pt/2026/11/shifter-13-anos-de-um-castelo-de-areia/",
+        "title": "Shifter: 13 anos de um castelo de areia",
+        "description": "",
+        "time_added": 1795952879,
+        "progress": 0,
+        "progress_timestamp": 1796013005
+      },
+      {
+        "id": 2061146529,
+        "url": "https://english.elpais.com/climate/2026-11-26/the-climate-crisis-is-forcing-thousands-of-europeans-from-their-homes.html",
+        "title": "The climate crisis is forcing thousands of Europeans from their homes",
+        "description": "",
+        "time_added": 1795951247,
+        "progress": 0,
+        "progress_timestamp": 1796013005
+      }
+    ],
     "01": [
       {
         "id": 2053784012,
