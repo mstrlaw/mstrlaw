@@ -635,6 +635,28 @@
       }
     ]
   },
+  "12": {
+    "01": [
+      {
+        "id": 2061388972,
+        "url": "https://www.tbray.org/ongoing/When/202x/2026/11/24/Can-AI-Be-Ethical",
+        "title": "Can AI Be Made Ethical?",
+        "description": "",
+        "time_added": 1796049055,
+        "progress": 0,
+        "progress_timestamp": 1796127088
+      },
+      {
+        "id": 2061388792,
+        "url": "https://uxpsychology.substack.com/p/who-speaks-up-for-the-user?utm_campaign=post&utm_medium=web",
+        "title": "Who Speaks Up for the User?",
+        "description": "",
+        "time_added": 1796049010,
+        "progress": 0,
+        "progress_timestamp": 1796127088
+      }
+    ]
+  },
   "02": {
     "13": [
       {

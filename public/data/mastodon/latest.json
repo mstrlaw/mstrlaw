@@ -1,6 +1,24 @@
 {
-  "lastUpdated": "2026-11-30T04:30:06.377Z",
+  "lastUpdated": "2026-12-01T12:11:30.095Z",
   "statuses": [
+    {
+      "id": "117705824111464157",
+      "type": "boost",
+      "url": "https://mastodon.social/@noybeu/117705799387925119",
+      "createdAt": "2026-11-30T14:19:01.544Z",
+      "excerpt": "🎞️🎤 Are you free this evening and currently in #Vienna? If so, you might want to consider attending the screening of “SYNTHETIC SINCERITY”, followed by a talk by noyb's data…",
+      "author": {
+        "acct": "noybeu",
+        "displayName": "noyb.eu",
+        "url": "https://mastodon.social/@noybeu"
+      },
+      "media": null,
+      "counts": {
+        "replies": 1,
+        "reblogs": 23,
+        "favourites": 7
+      }
+    },
     {
       "id": "117672643281914312",
       "type": "boost",
@@ -45,29 +63,6 @@
         "replies": 0,
         "reblogs": 1,
         "favourites": 1
-      }
-    },
-    {
-      "id": "117650981681288344",
-      "type": "boost",
-      "url": "https://fed.brid.gy/r/https://bsky.app/profile/did:plc:76t2adns4thmkkybgl4lg3of/post/3n2rfyd2cq22b",
-      "createdAt": "2026-11-20T21:51:52.479Z",
-      "excerpt": "Nos últimos anos, temos chegado a cada vez mais pessoas, publicado mais, dinamizado mais eventos e workshops, e levado mais longe aquilo em que acreditamos. Mas este crescimento…",
-      "author": {
-        "acct": "shifter.pt@bsky.brid.gy",
-        "displayName": "Shifter.pt",
-        "url": "https://bsky.brid.gy/r/https://bsky.app/profile/shifter.pt"
-      },
-      "media": {
-        "url": "https://files.mastodon.social/cache/media_attachments/files/117/650/625/564/292/924/small/68a64e422b4f26ef.jpeg",
-        "alt": "",
-        "width": 429,
-        "height": 536
-      },
-      "counts": {
-        "replies": 0,
-        "reblogs": 6,
-        "favourites": 2
       }
     }
   ]
