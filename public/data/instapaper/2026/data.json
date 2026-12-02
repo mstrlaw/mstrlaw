@@ -243,6 +243,15 @@
         "time_added": 1793185092,
         "progress": 0,
         "progress_timestamp": 1793242309
+      },
+      {
+        "id": 2052720865,
+        "url": "https://www.argmin.net/p/the-world-is-something-we-make",
+        "title": "The World Is Something We Make",
+        "description": "",
+        "time_added": 1793180083,
+        "progress": 0,
+        "progress_timestamp": 1793293171
       }
     ],
     "30": [
@@ -345,6 +354,17 @@
     ]
   },
   "11": {
+    "11": [
+      {
+        "id": 2055786983,
+        "url": "https://cacm.acm.org/opinion/the-techlash-is-back/",
+        "title": "The Techlash Is Back – Communications of the ACM",
+        "description": "",
+        "time_added": 1794233372,
+        "progress": 0,
+        "progress_timestamp": 1794419659
+      }
+    ],
     "18": [
       {
         "id": 2057818696,
@@ -654,6 +674,35 @@
         "time_added": 1796049010,
         "progress": 0,
         "progress_timestamp": 1796127088
+      }
+    ],
+    "02": [
+      {
+        "id": 2061951952,
+        "url": "https://www.euronews.com/2026/12/02/why-is-john-waynes-name-going-to-be-scrubbed-from-california-airport",
+        "title": "Why is John Wayne’s name going to be scrubbed from California airport?",
+        "description": "",
+        "time_added": 1796235353,
+        "progress": 0,
+        "progress_timestamp": 1796236175
+      },
+      {
+        "id": 2061951453,
+        "url": "https://www.theverge.com/tech/1048839/mastodon-redesign-5-update",
+        "title": "Mastodon launches a big update with pop-out composer and a visual refresh",
+        "description": "",
+        "time_added": 1796235234,
+        "progress": 0,
+        "progress_timestamp": 1796236175
+      },
+      {
+        "id": 2061863834,
+        "url": "https://www.yanisvaroufakis.eu/2026/11/30/sanchez-lost-european-social-democracy-perished-and-the-battle-for-france-begins/",
+        "title": "Sanchez lost, European social democracy perished and the Battle for France begins - Yanis Varoufakis",
+        "description": "",
+        "time_added": 1796213385,
+        "progress": 0.2556721292522905,
+        "progress_timestamp": 1796235021
       }
     ]
   },
