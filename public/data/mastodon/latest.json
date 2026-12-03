@@ -1,6 +1,20 @@
 {
-  "lastUpdated": "2026-12-02T18:29:37.178Z",
+  "lastUpdated": "2026-12-03T22:17:52.811Z",
   "statuses": [
+    {
+      "id": "117722635397598247",
+      "type": "post",
+      "url": "https://mastodon.social/@mstrlaw/117722635397598247",
+      "createdAt": "2026-12-03T13:34:21.414Z",
+      "excerpt": "RE: https://mstdn.social/@criticalfuturetech/117722615824127639 Did you know there are now at least 7 million Meta Glasses out in the wild? All capable of invading our public…",
+      "author": null,
+      "media": null,
+      "counts": {
+        "replies": 0,
+        "reblogs": 2,
+        "favourites": 1
+      }
+    },
     {
       "id": "117705824111464157",
       "type": "boost",
@@ -40,29 +54,6 @@
         "replies": 0,
         "reblogs": 15,
         "favourites": 16
-      }
-    },
-    {
-      "id": "117666210595323954",
-      "type": "boost",
-      "url": "https://mastodon.acm.org/@ACM/117666137226737586",
-      "createdAt": "2026-11-23T14:24:47.269Z",
-      "excerpt": "How do we protect children online while preserving their privacy, access to information, and right to participate? Join ACM’s Europe Technology Policy Council for “European Social…",
-      "author": {
-        "acct": "ACM@mastodon.acm.org",
-        "displayName": "Assn for Computing Machinery",
-        "url": "https://mastodon.acm.org/@ACM"
-      },
-      "media": {
-        "url": "https://files.mastodon.social/cache/media_attachments/files/117/666/137/483/093/412/small/62c6c6873cfccab4.jpeg",
-        "alt": "",
-        "width": 640,
-        "height": 360
-      },
-      "counts": {
-        "replies": 0,
-        "reblogs": 1,
-        "favourites": 1
       }
     }
   ]
