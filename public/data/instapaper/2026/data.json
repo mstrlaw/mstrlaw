@@ -735,6 +735,26 @@
         "progress": 0,
         "progress_timestamp": 1796384429
       }
+    ],
+    "05": [
+      {
+        "id": 2062697326,
+        "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/",
+        "title": "Why Aren't We Working Less?",
+        "description": "",
+        "time_added": 1796407195,
+        "progress": 0,
+        "progress_timestamp": 1796445818
+      },
+      {
+        "id": 2062693180,
+        "url": "https://www.politico.eu/article/european-and-us-tech-lobbies-join-forces-to-block-eu-tech-tax/",
+        "title": "European and US tech lobbies join forces to block EU digital tax",
+        "description": "",
+        "time_added": 1796406335,
+        "progress": 0,
+        "progress_timestamp": 1796445818
+      }
     ]
   },
   "02": {
