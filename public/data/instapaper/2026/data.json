@@ -36,6 +36,24 @@
         "time_added": 1790201421,
         "progress": 0,
         "progress_timestamp": 1791725720
+      },
+      {
+        "id": 2042954169,
+        "url": "https://www.joanwestenberg.com/p/humans-dont-want-infinite-content",
+        "title": "Humans Don't Want Infinite Content. We Want Common Ground.",
+        "description": "",
+        "time_added": 1789926668,
+        "progress": 0,
+        "progress_timestamp": 1791725726
+      },
+      {
+        "id": 2034904037,
+        "url": "https://blog.millerti.me/2026/03/02/an-ai-skeptical-senior-engineers-guide-to-making-the-most-of-claude/",
+        "title": "An AI-skeptical senior engineer's guide to making the most of Claude",
+        "description": "",
+        "time_added": 1787057031,
+        "progress": 0,
+        "progress_timestamp": 1791725798
       }
     ],
     "12": [
@@ -656,6 +674,17 @@
     ]
   },
   "12": {
+    "12": [
+      {
+        "id": 2063936022,
+        "url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
+        "title": "AI made me quit my developer career | Articles | Francesco Schwarz",
+        "description": "",
+        "time_added": 1796814432,
+        "progress": 0,
+        "progress_timestamp": 1797078490
+      }
+    ],
     "01": [
       {
         "id": 2061388972,
