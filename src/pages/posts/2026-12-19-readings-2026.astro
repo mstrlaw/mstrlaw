@@ -925,6 +925,9 @@ const articles = [...D.articles].reverse()
   }
   document.querySelectorAll('#readings-2026 [data-tip]').forEach((node) => {
     node.addEventListener('pointerenter', (ev) => {
+      // On touch, graph nodes only highlight; a tooltip would cover the graph
+      if (ev.pointerType === 'touch' && node.classList.contains('rd-node'))
+        return
       tip.innerHTML = node.dataset.tip
       tip.classList.add('is-on')
       moveTip(ev)
@@ -955,17 +958,43 @@ const articles = [...D.articles].reverse()
       graphNodes.get(target).classList.add('is-on')
     })
   }
+  // Touch has no hover, and fires pointerleave right after each tap, so a tap
+  // pins the highlight instead: tap the node again or anywhere else to clear
+  // it. Tapping never filters the article list; mouse and keyboard still do.
+  // Safari's click events carry no pointerType, hence the last pointerdown.
+  let lastPointer = 'mouse'
+  addEventListener('pointerdown', (ev) => (lastPointer = ev.pointerType), true)
+  let pinned = null
+
   graphNodes.forEach((node) => {
-    node.addEventListener('pointerenter', () => focus(node, true))
-    node.addEventListener('pointerleave', () => focus(node, false))
+    node.addEventListener('pointerenter', (ev) => {
+      if (ev.pointerType !== 'touch') focus(node, true)
+    })
+    node.addEventListener('pointerleave', (ev) => {
+      if (ev.pointerType !== 'touch') focus(node, false)
+    })
     node.addEventListener('focus', () => focus(node, true))
     node.addEventListener('blur', () => focus(node, false))
+    node.addEventListener('click', (ev) => {
+      if ((ev.pointerType || lastPointer) === 'touch') {
+        pinned = pinned === node ? null : node
+        focus(node, pinned !== null)
+      } else {
+        filterBy(node)
+      }
+    })
     node.addEventListener('keydown', (ev) => {
       if (ev.key === 'Enter' || ev.key === ' ') {
         ev.preventDefault()
-        node.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        filterBy(node)
       }
     })
+  })
+  document.addEventListener('click', (ev) => {
+    if (pinned && !ev.target.closest('.rd-node')) {
+      pinned = null
+      focus(null, false)
+    }
   })
 
   /* Article list: search plus one topic / entity / language filter */
@@ -1007,15 +1036,16 @@ const articles = [...D.articles].reverse()
     render()
     if (f) $('rd-browse').scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-  document.querySelectorAll('#readings-2026 [data-filter]').forEach((el) => {
-    el.addEventListener('click', () =>
-      setFilter({
-        type: el.dataset.filter,
-        value: el.dataset.value,
-        label: el.dataset.label,
-      }),
-    )
-  })
+  const filterBy = (el) =>
+    setFilter({
+      type: el.dataset.filter,
+      value: el.dataset.value,
+      label: el.dataset.label,
+    })
+  // Graph nodes handle their own clicks above
+  document
+    .querySelectorAll('#readings-2026 [data-filter]:not(.rd-node)')
+    .forEach((el) => el.addEventListener('click', () => filterBy(el)))
   chip.addEventListener('click', () => setFilter(null))
   q.addEventListener('input', render)
 </script>
