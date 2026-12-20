@@ -1,0 +1,1028 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { formatDistance } from 'date-fns'
+import { Image } from 'astro:assets'
+import ImageZoom from '../../components/ImageZoom.astro'
+import D from '../../data/readings-2026.json'
+
+// Read by the Garden listing (posts/index.astro) alongside markdown frontmatter.
+export const frontmatter = {
+  title: '2026 in online readings',
+  summary: 'Articles and blog posts read in 2026.',
+  publish_date: '2026-12-19T10:00:00',
+  update_date: '2026-12-19T10:00:00',
+  type: ['post'],
+  // Dark-mode snapshot of the subjects graph, used as the banner, listing card
+  // and link preview.
+  feat_image: '/images/uploads/readings-2026-graph.png',
+  feat_image_alt:
+    'Network graph of reading topics in teal, such as AI & society and Big Tech & tech power, linked to recurring companies, people and places in pink.',
+}
+
+// Everything below is derived from the data file at build time, so the page
+// ships as plain markup. Only tooltips, graph highlighting and the article
+// filter run in the browser (see the script at the bottom).
+
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
+const MONTHS_LONG = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+const DAYS = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+]
+const TIER_COLOR = {
+  Mainstream: 'var(--rd-s1)',
+  Niche: 'var(--rd-s2)',
+  Blogs: 'var(--rd-s3)',
+}
+const TIER_BLURB = {
+  Mainstream: 'Newspapers, magazines and major tech press',
+  Niche: 'Independent and specialist publications',
+  Blogs: 'Personal and independent blogs/newsletters',
+}
+
+// Tooltip contents are HTML, so data going into them is escaped here; Astro
+// escapes the data-tip attribute itself.
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"]/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+  )
+const pct = (n) => Math.round((n / D.total) * 100) + '%'
+const share = (n) => ((n / D.total) * 100).toFixed(1) + '%'
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+// Keeps SVG coordinates short
+const r2 = (v) => Math.round(v * 100) / 100
+
+/* Stats */
+const peakM = D.months.indexOf(Math.max(...D.months))
+const peakD = D.weekdays.indexOf(Math.max(...D.weekdays))
+const stats = [
+  [D.total, 'articles'],
+  [D.domains, 'sources'],
+  [D.months[peakM], `best month (${MONTHS_LONG[peakM]})`],
+  [DAYS[peakD], 'day with most reads'],
+]
+
+/* Months: column chart */
+const monthChart = (() => {
+  const W = 720,
+    H = 220,
+    L = 28,
+    B = 24,
+    T = 18
+  const max = Math.ceil(Math.max(...D.months) / 20) * 20
+  const avg = D.total / 12
+  const y = (v) => r2(H - B - (v / max) * (H - B - T))
+  const grid = []
+  for (let g = 0; g <= max; g += 20) grid.push({ value: g, y: y(g) })
+  const band = (W - L) / 12
+  const bw = Math.min(24, band * 0.55)
+  const bars = D.months.map((v, i) => {
+    const cx = L + band * i + band / 2
+    const x = cx - bw / 2
+    const top = y(v)
+    const r = Math.min(4, H - B - top)
+    const [topic, n] = D.topics
+      .map((t) => [t.name, t.months[i]])
+      .sort((a, b) => b[1] - a[1])[0]
+    return {
+      cx: r2(cx),
+      top,
+      value: v,
+      label: MONTHS[i],
+      isPeak: i === peakM,
+      hit: { x: r2(L + band * i), width: r2(band) },
+      d: `M${r2(x)},${H - B} V${r2(top + r)} Q${r2(x)},${top} ${r2(x + r)},${top} H${r2(x + bw - r)} Q${r2(x + bw)},${top} ${r2(x + bw)},${r2(top + r)} V${H - B} Z`,
+      tip: `<b>${MONTHS_LONG[i]}</b><br>${v} articles<br><span>Top topic: ${esc(topic)} (${n})</span>`,
+    }
+  })
+  return {
+    W,
+    H,
+    L,
+    B,
+    T,
+    grid,
+    bars,
+    avg: { y: y(avg), label: `Average ${avg.toFixed(0)}` },
+  }
+})()
+
+/* Sources */
+const tierOrder = ['Mainstream', 'Blogs', 'Niche']
+const oneOff = D.sources.filter((s) => s.count === 1).length
+const tierBar = tierOrder.map((k) => ({
+  style: `flex:${D.tiers[k].articles};background:${TIER_COLOR[k]}${k === 'Blogs' ? ';color:var(--color-teal-950)' : ''}`,
+  label: pct(D.tiers[k].articles),
+  tip: `<b>${k}</b><br>${D.tiers[k].articles} articles from ${D.tiers[k].domains} sites`,
+}))
+const tierBarLabel = tierOrder
+  .map((k) => `${k} ${D.tiers[k].articles} articles`)
+  .join(', ')
+const tiers = tierOrder.map((k) => {
+  const top = D.sources.filter((s) => s.tier === k && s.count > 1).slice(0, 7)
+  return {
+    name: k,
+    color: TIER_COLOR[k],
+    blurb: TIER_BLURB[k],
+    articles: D.tiers[k].articles,
+    domains: D.tiers[k].domains,
+    top: top.map((s) => ({ ...s, width: (s.count / top[0].count) * 100 })),
+  }
+})
+
+/* Languages */
+// English stays neutral; the next three languages take the categorical
+// slots, anything past that falls back to secondary ink.
+const LANG_SLOTS = ['var(--rd-l1)', 'var(--rd-l2)', 'var(--rd-l3)']
+const LANG = {}
+D.languages.forEach((l) => {
+  LANG[l.code] = { ...l, color: l.code === 'en' ? 'var(--rd-en)' : null }
+})
+D.languages
+  .filter((l) => l.code !== 'en')
+  .forEach((l, i) => {
+    LANG[l.code].color = LANG_SLOTS[i] || 'var(--rd-ink-2)'
+  })
+const otherLangs = D.languages.filter((l) => l.code !== 'en')
+const langSlices = [...D.languages].sort((a, b) => b.count - a.count)
+const donut = (() => {
+  // Largest to smallest, clockwise from 12 o'clock
+  const S = 240,
+    R = 116,
+    r0 = 72,
+    c = S / 2
+  const pt = (rad, ang) => [
+    r2(c + rad * Math.sin(ang)),
+    r2(c - rad * Math.cos(ang)),
+  ]
+  let ang = 0
+  const slices = langSlices.map((l) => {
+    const sweep = (l.count / D.total) * Math.PI * 2
+    const a0 = ang
+    const a1 = (ang += sweep)
+    const big = sweep > Math.PI ? 1 : 0
+    const [x0, y0] = pt(R, a0),
+      [x1, y1] = pt(R, a1),
+      [x2, y2] = pt(r0, a1),
+      [x3, y3] = pt(r0, a0)
+    return {
+      ...l,
+      color: LANG[l.code].color,
+      d: `M${x0},${y0} A${R},${R} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${r0},${r0} 0 ${big} 0 ${x3},${y3} Z`,
+      tip: `<b>${esc(l.name)}</b><br>${plural(l.count, 'article')} · ${share(l.count)}<br><span>Click to see them</span>`,
+    }
+  })
+  return {
+    S,
+    c,
+    slices,
+    label:
+      'Articles by language: ' +
+      D.languages.map((l) => `${l.name} ${l.count}`).join(', '),
+  }
+})()
+
+/* Topics */
+const topicsSorted = [...D.topics].sort((a, b) => b.count - a.count)
+const topicMax = topicsSorted[0].count
+// The ramp has seven steps, defined as --rd-seq-1..7 in global.css
+const SEQ_STEPS = 7
+const heatMax = Math.max(...topicsSorted.flatMap((t) => t.months))
+const shade = (v) =>
+  v === 0
+    ? 'var(--rd-seq-0)'
+    : `var(--rd-seq-${Math.min(SEQ_STEPS - 1, Math.floor(((v - 1) / heatMax) * SEQ_STEPS)) + 1})`
+const heat = (() => {
+  const W = 720,
+    rowH = 22,
+    L = 170,
+    T = 4
+  const H = T + topicsSorted.length * rowH + 22
+  const cw = (W - L) / 12
+  return {
+    W,
+    H,
+    rows: topicsSorted.map((t, r) => {
+      const y = T + r * rowH
+      return {
+        name: t.name,
+        labelY: y + rowH / 2 + 4,
+        cells: t.months.map((v, c) => ({
+          x: r2(L + c * cw + 1),
+          y: y + 1,
+          width: r2(cw - 2),
+          height: rowH - 2,
+          fill: shade(v),
+          tip: `<b>${esc(t.name)}</b><br>${MONTHS_LONG[c]}: ${plural(v, 'article')}`,
+        })),
+      }
+    }),
+    labelX: L - 8,
+    months: MONTHS.map((m, c) => ({ label: m, x: r2(L + c * cw + cw / 2) })),
+  }
+})()
+
+/* Graph */
+const graph = (() => {
+  const W = 860,
+    H = 620
+  const nodes = D.graph.nodes.map((n) => ({ ...n }))
+  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]))
+  const links = D.graph.links
+    .map((l) => ({ ...l, s: byId[l.source], t: byId[l.target] }))
+    .filter((l) => l.s && l.t)
+  const maxC = Math.max(...nodes.map((n) => n.count))
+  nodes.forEach((n) => {
+    n.r =
+      n.kind === 'topic'
+        ? 10 + 22 * Math.sqrt(n.count / maxC)
+        : 5 + 14 * Math.sqrt(n.count / maxC)
+  })
+  const maxW = Math.max(...links.map((l) => l.weight))
+
+  // Deterministic layout: topics on a ring, entities placed outside near
+  // their strongest topic, then relax.
+  const cx0 = W / 2,
+    cy0 = H / 2
+  const topics = nodes.filter((n) => n.kind === 'topic')
+  topics.forEach((n, i) => {
+    const a = (i / topics.length) * Math.PI * 2 - Math.PI / 2
+    n.x = cx0 + Math.cos(a) * 150
+    n.y = cy0 + Math.sin(a) * 120
+  })
+  nodes
+    .filter((n) => n.kind === 'entity')
+    .forEach((n, i) => {
+      const best = links
+        .filter(
+          (l) =>
+            (l.s === n && l.t.kind === 'topic') ||
+            (l.t === n && l.s.kind === 'topic'),
+        )
+        .sort((a, b) => b.weight - a.weight)[0]
+      const anchor = best
+        ? best.s === n
+          ? best.t
+          : best.s
+        : { x: cx0, y: cy0 }
+      const a =
+        Math.atan2(anchor.y - cy0, anchor.x - cx0) + ((i % 3) - 1) * 0.35
+      n.x = anchor.x + Math.cos(a) * 110
+      n.y = anchor.y + Math.sin(a) * 90
+    })
+  nodes.forEach((n) => {
+    n.vx = 0
+    n.vy = 0
+  })
+  const ITER = 700
+  for (let it = 0; it < ITER; it++) {
+    const alpha = 1 - it / ITER
+    for (let i = 0; i < nodes.length; i++)
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i],
+          b = nodes[j]
+        let dx = b.x - a.x,
+          dy = b.y - a.y
+        const d2 = dx * dx + dy * dy || 0.01,
+          d = Math.sqrt(d2)
+        const min = a.r + b.r + 44
+        let f = 9000 / d2
+        if (d < min) f += (min - d) * 0.6
+        dx /= d
+        dy /= d
+        a.vx -= dx * f * alpha
+        a.vy -= dy * f * alpha
+        b.vx += dx * f * alpha
+        b.vy += dy * f * alpha
+      }
+    links.forEach((l) => {
+      const dx = l.t.x - l.s.x,
+        dy = l.t.y - l.s.y,
+        d = Math.sqrt(dx * dx + dy * dy) || 1
+      const rest = l.s.r + l.t.r + 90,
+        k = 0.006 * Math.sqrt(l.weight) * alpha
+      const f = (d - rest) * k
+      l.s.vx += (dx / d) * f
+      l.s.vy += (dy / d) * f
+      l.t.vx -= (dx / d) * f
+      l.t.vy -= (dy / d) * f
+    })
+    nodes.forEach((n) => {
+      n.vx += (cx0 - n.x) * 0.002 * alpha
+      n.vy += (cy0 - n.y) * 0.003 * alpha
+      n.x += Math.max(-14, Math.min(14, n.vx))
+      n.y += Math.max(-14, Math.min(14, n.vy))
+      n.vx *= 0.6
+      n.vy *= 0.6
+      n.x = Math.max(n.r + 90, Math.min(W - n.r - 90, n.x))
+      n.y = Math.max(n.r + 24, Math.min(H - n.r - 24, n.y))
+    })
+  }
+
+  // Label placement: try outward, below, above, left, right; keep the first
+  // spot that is free.
+  const fs = (n) => (n.kind === 'topic' ? 7.6 : 6.6)
+  const boxes = nodes.map((n) => ({
+    x1: n.x - n.r,
+    x2: n.x + n.r,
+    y1: n.y - n.r,
+    y2: n.y + n.r,
+  }))
+  const hits = (b) =>
+    b.x1 < 2 ||
+    b.x2 > W - 2 ||
+    b.y1 < 0 ||
+    b.y2 > H ||
+    boxes.some((o) => b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1)
+  const placeLabel = (n) => {
+    const w = n.id.length * fs(n),
+      h = 14,
+      g = 5
+    const dx = n.x - W / 2,
+      dy = n.y - H / 2
+    const spots = {
+      right: {
+        x: n.x + n.r + g,
+        y: n.y + 4,
+        a: 'start',
+        b: {
+          x1: n.x + n.r + g,
+          x2: n.x + n.r + g + w,
+          y1: n.y - 8,
+          y2: n.y + 6,
+        },
+      },
+      left: {
+        x: n.x - n.r - g,
+        y: n.y + 4,
+        a: 'end',
+        b: {
+          x1: n.x - n.r - g - w,
+          x2: n.x - n.r - g,
+          y1: n.y - 8,
+          y2: n.y + 6,
+        },
+      },
+      below: {
+        x: n.x,
+        y: n.y + n.r + 14,
+        a: 'middle',
+        b: {
+          x1: n.x - w / 2,
+          x2: n.x + w / 2,
+          y1: n.y + n.r + 2,
+          y2: n.y + n.r + 2 + h,
+        },
+      },
+      above: {
+        x: n.x,
+        y: n.y - n.r - 6,
+        a: 'middle',
+        b: {
+          x1: n.x - w / 2,
+          x2: n.x + w / 2,
+          y1: n.y - n.r - 4 - h,
+          y2: n.y - n.r - 4,
+        },
+      },
+    }
+    const out =
+      Math.abs(dx) > Math.abs(dy) * 1.3
+        ? dx > 0
+          ? 'right'
+          : 'left'
+        : dy > 0
+          ? 'below'
+          : 'above'
+    const pick =
+      [out, 'below', 'above', 'right', 'left']
+        .map((k) => spots[k])
+        .find((sp) => !hits(sp.b)) || spots[out]
+    boxes.push(pick.b)
+    return { x: r2(pick.x), y: r2(pick.y), anchor: pick.a }
+  }
+
+  // Topics are drawn last so they sit on top; labels are placed in draw order.
+  const drawn = nodes
+    .sort((a, b) => (a.kind === 'topic') - (b.kind === 'topic'))
+    .map((n) => {
+      const neigh = links
+        .filter((l) => l.s === n || l.t === n)
+        .sort((a, b) => b.weight - a.weight)
+      // Kept free of nested template literals, which trip the Astro compiler
+      const linked = neigh
+        .slice(0, 3)
+        .map((l) => esc((l.s === n ? l.t : l.s).id) + ' (' + l.weight + ')')
+        .join(', ')
+      return {
+        id: n.id,
+        kind: n.kind,
+        count: n.count,
+        x: r2(n.x),
+        y: r2(n.y),
+        r: r2(n.r),
+        label: placeLabel(n),
+        tip:
+          `<b>${esc(n.id)}</b><br>${n.count} articles` +
+          (linked ? `<br><span>Most linked with: ${linked}</span>` : ''),
+      }
+    })
+  return {
+    W,
+    H,
+    nodes: drawn,
+    links: links.map((l) => ({
+      source: l.s.id,
+      target: l.t.id,
+      x1: r2(l.s.x),
+      y1: r2(l.s.y),
+      x2: r2(l.t.x),
+      y2: r2(l.t.y),
+      width: r2(0.75 + 5 * (l.weight / maxW)),
+    })),
+  }
+})()
+
+/* Articles, newest first */
+const articles = [...D.articles].reverse()
+---
+
+<Layout
+  title={frontmatter.title}
+  description={frontmatter.summary}
+  image={frontmatter.feat_image}
+  imageAlt={frontmatter.feat_image_alt}
+  type="article"
+>
+  <div class="rd" id="readings-2026">
+    <div class="rd-wrap">
+      <header>
+        <div class="flex flex-col">
+          <h1
+            class="mt-2 text-3xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100"
+          >
+            {frontmatter.title}
+          </h1>
+          <time
+            datetime={frontmatter.publish_date}
+            class="order-first flex items-center text-base text-zinc-400 dark:text-zinc-500"
+          >
+            <span class="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500"
+            ></span>
+            <span class="ml-3"
+              >{
+                formatDistance(new Date(frontmatter.publish_date), new Date(), {
+                  addSuffix: true,
+                })
+              }</span
+            >
+          </time>
+        </div>
+        <Image
+          src={frontmatter.feat_image}
+          alt={frontmatter.feat_image_alt}
+          data-zoomable
+          class="mt-8 flex rounded-xl overflow-hidden w-full"
+        />
+        <div class="prose mt-8 dark:text-zinc-300">
+          <p>{frontmatter.summary}</p>
+        </div>
+        <div class="rd-stats">
+          {
+            stats.map(([value, label]) => (
+              <div class="rd-stat">
+                <b>{value}</b>
+                <span>{label}</span>
+              </div>
+            ))
+          }
+        </div>
+      </header>
+
+      <section class="rd-card" aria-labelledby="rd-h-rhythm">
+        <h2 id="rd-h-rhythm">Monthly reads</h2>
+        <div class="rd-scroll" id="rd-months">
+          <svg
+            viewBox={`0 0 ${monthChart.W} ${monthChart.H}`}
+            role="img"
+            aria-label={`Articles saved per month in ${D.year}`}
+          >
+            {
+              monthChart.grid.map((g) => (
+                <>
+                  <line
+                    x1={monthChart.L}
+                    x2={monthChart.W}
+                    y1={g.y}
+                    y2={g.y}
+                    stroke={g.value ? 'var(--rd-grid)' : 'var(--rd-axis)'}
+                  />
+                  <text x={monthChart.L - 6} y={g.y + 4} text-anchor="end">
+                    {g.value}
+                  </text>
+                </>
+              ))
+            }
+            {
+              monthChart.bars.map((bar) => (
+                <>
+                  <g>
+                    <rect
+                      class="rd-hit"
+                      x={bar.hit.x}
+                      y={monthChart.T}
+                      width={bar.hit.width}
+                      height={monthChart.H - monthChart.B - monthChart.T}
+                      data-tip={bar.tip}
+                    />
+                    <path class="rd-mark" fill="var(--rd-accent)" d={bar.d} />
+                  </g>
+                  <text x={bar.cx} y={monthChart.H - 6} text-anchor="middle">
+                    {bar.label}
+                  </text>
+                  {bar.isPeak && (
+                    <text
+                      class="rd-val"
+                      x={bar.cx}
+                      y={bar.top - 6}
+                      text-anchor="middle"
+                    >
+                      {bar.value}
+                    </text>
+                  )}
+                </>
+              ))
+            }
+            <line
+              x1={monthChart.L}
+              x2={monthChart.W}
+              y1={monthChart.avg.y}
+              y2={monthChart.avg.y}
+              stroke="var(--rd-ink-2)"
+              stroke-width="1.5"
+              stroke-dasharray="6 4"></line>
+            <text x={monthChart.W} y={monthChart.avg.y - 6} text-anchor="end">
+              {monthChart.avg.label}
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="rd-card" aria-labelledby="rd-h-sources">
+        <h2 id="rd-h-sources">Sources</h2>
+        <p class="rd-sub">
+          {D.domains} total websites. {oneOff} visited only once.
+        </p>
+        <div class="rd-tierbar" role="img" aria-label={tierBarLabel}>
+          {
+            tierBar.map((seg) => (
+              <div style={seg.style} data-tip={seg.tip}>
+                {seg.label}
+              </div>
+            ))
+          }
+        </div>
+        <div class="rd-legend">
+          {
+            tiers.map((t) => (
+              <span>
+                <i style={`background:${t.color}`} />
+                {t.name} · {t.articles} articles, {t.domains} sites
+              </span>
+            ))
+          }
+        </div>
+        <div class="rd-tiers">
+          {
+            tiers.map((t) => (
+              <div class="rd-tier">
+                <h3>
+                  <i style={`background:${t.color}`} />
+                  Top {t.name.toLowerCase()}
+                </h3>
+                <p>{t.blurb}</p>
+                <ol class="rd-rows">
+                  {t.top.map((s) => (
+                    <li>
+                      <span title={s.domain}>{s.name}</span>
+                      <em>{s.count}</em>
+                      <div class="rd-track">
+                        <div
+                          style={`width:${s.width}%;background:${t.color}`}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="rd-card" aria-labelledby="rd-h-topics">
+        <h2 id="rd-h-topics">Content</h2>
+        <p class="rd-sub">The topics and themes I've read.</p>
+        <div class="rd-topics">
+          {
+            topicsSorted.map((t) => (
+              <button
+                type="button"
+                class="rd-topic"
+                data-filter="topic"
+                data-value={t.name}
+                data-tip={`<b>${esc(t.name)}</b><br>${t.count} articles, ${pct(t.count)} of the year`}
+              >
+                <span>{t.name}</span>
+                <div>
+                  <div
+                    class="rd-bar"
+                    style={`width:${(t.count / topicMax) * 100}%`}
+                  />
+                </div>
+                <em>{t.count}</em>
+              </button>
+            ))
+          }
+        </div>
+        <div class="rd-heat">
+          <h2 style="font-size:1rem">Through the year</h2>
+          <p class="rd-sub">Topics and themes month over month.</p>
+          <div class="rd-scroll" id="rd-heat">
+            <svg
+              viewBox={`0 0 ${heat.W} ${heat.H}`}
+              role="img"
+              aria-label="Topic by month heatmap"
+            >
+              {
+                heat.rows.map((row) => (
+                  <>
+                    <text x={heat.labelX} y={row.labelY} text-anchor="end">
+                      {row.name}
+                    </text>
+                    {row.cells.map((cell) => (
+                      <rect
+                        x={cell.x}
+                        y={cell.y}
+                        width={cell.width}
+                        height={cell.height}
+                        rx="3"
+                        fill={cell.fill}
+                        data-tip={cell.tip}
+                      />
+                    ))}
+                  </>
+                ))
+              }
+              {
+                heat.months.map((m) => (
+                  <text x={m.x} y={heat.H - 4} text-anchor="middle">
+                    {m.label}
+                  </text>
+                ))
+              }
+            </svg>
+          </div>
+          <div class="rd-heat-scale">
+            0<span
+              ><i style="background:var(--rd-seq-0)"></i>{
+                Array.from({ length: SEQ_STEPS }, (_, i) => (
+                  <i style={`background:var(--rd-seq-${i + 1})`} />
+                ))
+              }</span
+            >{heatMax}
+          </div>
+        </div>
+      </section>
+
+      <section class="rd-card" aria-labelledby="rd-h-graph">
+        <h2 id="rd-h-graph">Subjects relationship</h2>
+        <p class="rd-sub">Top topics, companies, people and places.</p>
+        <div class="rd-graph rd-scroll" id="rd-graph">
+          <svg
+            viewBox={`0 0 ${graph.W} ${graph.H}`}
+            role="img"
+            aria-label="Network of topics and recurring subjects"
+          >
+            <g>
+              {
+                graph.links.map((l) => (
+                  <line
+                    x1={l.x1}
+                    y1={l.y1}
+                    x2={l.x2}
+                    y2={l.y2}
+                    stroke-width={l.width}
+                    data-source={l.source}
+                    data-target={l.target}
+                  />
+                ))
+              }
+            </g>
+            <g>
+              {
+                graph.nodes.map((n) => (
+                  <g
+                    class={`rd-node is-${n.kind}`}
+                    tabindex="0"
+                    role="button"
+                    aria-label={`${n.id}, ${n.count} articles`}
+                    data-id={n.id}
+                    data-filter={n.kind === 'topic' ? 'topic' : 'entity'}
+                    data-value={n.id}
+                    data-tip={n.tip}
+                  >
+                    <circle
+                      cx={n.x}
+                      cy={n.y}
+                      r={n.r}
+                      fill={
+                        n.kind === 'topic' ? 'var(--rd-accent)' : 'var(--rd-s2)'
+                      }
+                    />
+                    <text
+                      x={n.label.x}
+                      y={n.label.y}
+                      text-anchor={n.label.anchor}
+                    >
+                      {n.id}
+                    </text>
+                  </g>
+                ))
+              }
+            </g>
+          </svg>
+        </div>
+        <div class="rd-legend" style="margin-top:.75rem">
+          <span
+            ><i style="background:var(--rd-accent);border-radius:50%"
+            ></i>Topic</span
+          >
+          <span
+            ><i style="background:var(--rd-s2);border-radius:50%"></i>Company,
+            person or place</span
+          >
+          <span>Circle size = number of articles</span>
+        </div>
+      </section>
+
+      <section class="rd-card" aria-labelledby="rd-h-langs">
+        <h2 id="rd-h-langs">Languages</h2>
+        <br />
+        <div class="rd-donut">
+          <div>
+            <svg
+              viewBox={`0 0 ${donut.S} ${donut.S}`}
+              role="img"
+              aria-label={donut.label}
+            >
+              {
+                donut.slices.map((s) => (
+                  <path
+                    fill={s.color}
+                    d={s.d}
+                    data-filter="lang"
+                    data-value={s.code}
+                    data-label={s.name}
+                    data-tip={s.tip}
+                  />
+                ))
+              }
+              <text
+                class="rd-big"
+                x={donut.c}
+                y={donut.c + 6}
+                text-anchor="middle"
+              >
+                {D.languages.length}
+              </text>
+              <text x={donut.c} y={donut.c + 26} text-anchor="middle">
+                languages
+              </text>
+            </svg>
+          </div>
+          <ul class="rd-dlist">
+            {
+              donut.slices.map((s) => (
+                <li>
+                  <button
+                    type="button"
+                    data-filter="lang"
+                    data-value={s.code}
+                    data-label={s.name}
+                  >
+                    <i style={`background:${s.color}`} />
+                    <span>{s.name}</span>
+                    <b>{s.count}</b>
+                    <em>{share(s.count)}</em>
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="rd-card" aria-labelledby="rd-h-browse" id="rd-browse">
+        <h2 id="rd-h-browse">All articles</h2>
+        <p class="rd-sub">
+          Search the list, or click a topic or node above to filter the list.
+        </p>
+        <div class="rd-tools">
+          <input
+            type="search"
+            id="rd-q"
+            placeholder="Search titles and sources…"
+            aria-label="Search articles"
+          />
+          <button class="rd-chip" id="rd-filter" hidden></button>
+          <span class="rd-count" id="rd-count" data-total={D.total}
+            >{D.total} of {D.total}</span
+          >
+        </div>
+        <ul class="rd-list" id="rd-list">
+          {
+            articles.map((a) => (
+              <li
+                data-topics={a.tp.join('|')}
+                data-entities={a.e.join('|')}
+                data-lang={a.l}
+                data-lang-name={LANG[a.l].name.toLowerCase()}
+                data-search={`${a.t.toLowerCase()}\n${a.d}`}
+              >
+                <span>
+                  <a
+                    href={a.u}
+                    target="_blank"
+                    rel="noopener"
+                    lang={a.l !== 'en' ? a.l : undefined}
+                  >
+                    {a.t}
+                  </a>
+                  {a.l !== 'en' && (
+                    <span class="rd-lang-tag" title={LANG[a.l].name}>
+                      {a.l}
+                    </span>
+                  )}
+                </span>
+                <time>{MONTHS[a.m - 1]}</time>
+                <small>
+                  <i style={`background:${TIER_COLOR[a.s]}`} title={a.s} />
+                  {a.d} · {a.tp.join(', ')}
+                </small>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+    <div class="rd-tip" id="rd-tip" role="tooltip"></div>
+  </div>
+  <ImageZoom />
+</Layout>
+
+<script>
+  // The charts and lists are rendered at build time; this only adds the
+  // tooltips, graph highlighting and the article filter.
+  const $ = (id) => document.getElementById(id)
+
+  /* Tooltip */
+  const tip = $('rd-tip')
+  const moveTip = (ev) => {
+    const pad = 14
+    const r = tip.getBoundingClientRect()
+    let x = ev.clientX + pad
+    let y = ev.clientY + pad
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad
+    if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad
+    tip.style.left = x + 'px'
+    tip.style.top = y + 'px'
+  }
+  document.querySelectorAll('#readings-2026 [data-tip]').forEach((node) => {
+    node.addEventListener('pointerenter', (ev) => {
+      tip.innerHTML = node.dataset.tip
+      tip.classList.add('is-on')
+      moveTip(ev)
+    })
+    node.addEventListener('pointermove', moveTip)
+    node.addEventListener('pointerleave', () => tip.classList.remove('is-on'))
+  })
+
+  /* Graph: highlight a node and its neighbours */
+  const graph = $('rd-graph')
+  const graphNodes = new Map(
+    [...graph.querySelectorAll('.rd-node')].map((n) => [n.dataset.id, n]),
+  )
+  const graphLinks = [...graph.querySelectorAll('line')]
+  const focus = (node, on) => {
+    graph.classList.toggle('is-focus', on)
+    graph
+      .querySelectorAll('.is-on')
+      .forEach((el) => el.classList.remove('is-on'))
+    if (!on) return
+    node.classList.add('is-on')
+    const id = node.dataset.id
+    graphLinks.forEach((line) => {
+      const { source, target } = line.dataset
+      if (source !== id && target !== id) return
+      line.classList.add('is-on')
+      graphNodes.get(source).classList.add('is-on')
+      graphNodes.get(target).classList.add('is-on')
+    })
+  }
+  graphNodes.forEach((node) => {
+    node.addEventListener('pointerenter', () => focus(node, true))
+    node.addEventListener('pointerleave', () => focus(node, false))
+    node.addEventListener('focus', () => focus(node, true))
+    node.addEventListener('blur', () => focus(node, false))
+    node.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault()
+        node.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      }
+    })
+  })
+
+  /* Article list: search plus one topic / entity / language filter */
+  const items = [...$('rd-list').children]
+  const q = $('rd-q')
+  const chip = $('rd-filter')
+  const count = $('rd-count')
+  const FILTER_KEY = { topic: 'topics', entity: 'entities' }
+  let filter = null
+
+  const matches = (li, term) => {
+    if (filter) {
+      const ok =
+        filter.type === 'lang'
+          ? li.dataset.lang === filter.value
+          : li.dataset[FILTER_KEY[filter.type]]
+              .split('|')
+              .includes(filter.value)
+      if (!ok) return false
+    }
+    return (
+      !term || li.dataset.search.includes(term) || li.dataset.langName === term
+    )
+  }
+  const render = () => {
+    const term = q.value.trim().toLowerCase()
+    let shown = 0
+    items.forEach((li) => {
+      const ok = matches(li, term)
+      li.hidden = !ok
+      if (ok) shown++
+    })
+    count.textContent = `${shown} of ${count.dataset.total}`
+  }
+  const setFilter = (f) => {
+    filter = f
+    chip.hidden = !f
+    if (f) chip.textContent = `${f.label || f.value}  ✕`
+    render()
+    if (f) $('rd-browse').scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  document.querySelectorAll('#readings-2026 [data-filter]').forEach((el) => {
+    el.addEventListener('click', () =>
+      setFilter({
+        type: el.dataset.filter,
+        value: el.dataset.value,
+        label: el.dataset.label,
+      }),
+    )
+  })
+  chip.addEventListener('click', () => setFilter(null))
+  q.addEventListener('input', render)
+</script>

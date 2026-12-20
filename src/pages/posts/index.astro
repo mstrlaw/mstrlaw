@@ -2,7 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import Article from '../../components/Article.astro';
 
-const allPosts = Object.values(import.meta.glob('./*.md', { eager: true }));
+// Markdown posts carry frontmatter and url; standalone .astro posts export a
+// frontmatter object and get their url from the file name.
+const allPosts = Object.entries(
+  import.meta.glob(['./*.md', './*.astro', '!./index.astro'], { eager: true })
+).map(([path, post]: [string, any]) => ({
+  frontmatter: post.frontmatter,
+  url: post.url ?? `/posts/${path.slice(2).replace(/\.astro$/, '')}`,
+}));
 ---
 
 <Layout>
