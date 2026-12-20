@@ -5,23 +5,16 @@ import { Image } from 'astro:assets'
 import ImageZoom from '../../components/ImageZoom.astro'
 import D from '../../data/readings-2026.json'
 
-// Read by the Garden listing (posts/index.astro) alongside markdown frontmatter.
 export const frontmatter = {
-  title: '2026 in online readings',
+  title: 'Online readings in 2026',
   summary: 'Articles and blog posts read in 2026.',
-  publish_date: '2026-12-19T10:00:00',
-  update_date: '2026-12-19T10:00:00',
+  publish_date: '2026-12-20T10:00:00',
+  update_date: '2026-12-20T10:00:00',
   type: ['post'],
-  // Dark-mode snapshot of the subjects graph, used as the banner, listing card
-  // and link preview.
   feat_image: '/images/uploads/readings-2026-graph.png',
   feat_image_alt:
     'Network graph of reading topics in teal, such as AI & society and Big Tech & tech power, linked to recurring companies, people and places in pink.',
 }
-
-// Everything below is derived from the data file at build time, so the page
-// ships as plain markup. Only tooltips, graph highlighting and the article
-// filter run in the browser (see the script at the bottom).
 
 const MONTHS = [
   'Jan',
