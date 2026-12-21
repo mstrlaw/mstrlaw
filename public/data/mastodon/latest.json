@@ -1,6 +1,20 @@
 {
-  "lastUpdated": "2026-12-20T11:34:33.941Z",
+  "lastUpdated": "2026-12-21T02:39:58.816Z",
   "statuses": [
+    {
+      "id": "117818944294846718",
+      "type": "post",
+      "url": "https://mastodon.social/@mstrlaw/117818944294846718",
+      "createdAt": "2026-12-20T13:46:58.566Z",
+      "excerpt": "Got offered a Kobo eReader a year ago and since then I've used the included Instapaper app to read online articles, posts, news. As a way to spend less time on the phone/computer.…",
+      "author": null,
+      "media": null,
+      "counts": {
+        "replies": 0,
+        "reblogs": 0,
+        "favourites": 0
+      }
+    },
     {
       "id": "117736131925797986",
       "type": "post",
@@ -32,24 +46,6 @@
         "replies": 0,
         "reblogs": 2,
         "favourites": 3
-      }
-    },
-    {
-      "id": "117705824111464157",
-      "type": "boost",
-      "url": "https://mastodon.social/@noybeu/117705799387925119",
-      "createdAt": "2026-11-30T14:19:01.544Z",
-      "excerpt": "🎞️🎤 Are you free this evening and currently in #Vienna? If so, you might want to consider attending the screening of “SYNTHETIC SINCERITY”, followed by a talk by noyb's data…",
-      "author": {
-        "acct": "noybeu",
-        "displayName": "noyb.eu",
-        "url": "https://mastodon.social/@noybeu"
-      },
-      "media": null,
-      "counts": {
-        "replies": 1,
-        "reblogs": 19,
-        "favourites": 9
       }
     }
   ]

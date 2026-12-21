@@ -769,6 +769,35 @@
         "progress_timestamp": 1797733339
       }
     ],
+    "21": [
+      {
+        "id": 2067113563,
+        "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+        "title": "Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China",
+        "description": "",
+        "time_added": 1797773143,
+        "progress": 0,
+        "progress_timestamp": 1797820797
+      },
+      {
+        "id": 2067111864,
+        "url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
+        "title": "Anatomy of Apple's Personal Knowledge Graph — Eighth Rank",
+        "description": "",
+        "time_added": 1797772415,
+        "progress": 0,
+        "progress_timestamp": 1797820797
+      },
+      {
+        "id": 2067101766,
+        "url": "https://lessig.substack.com/p/the-right-to-read-in-the-age-of-ai",
+        "title": "The Right to Read in the Age of AI",
+        "description": "",
+        "time_added": 1797768736,
+        "progress": 0,
+        "progress_timestamp": 1797820797
+      }
+    ],
     "01": [
       {
         "id": 2061388972,
