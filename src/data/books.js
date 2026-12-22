@@ -1,6 +1,16 @@
 export default [
   // 2026 books
   {
+    title: 'Technopoly: The Surrender of Culture to Technology',
+    author: 'Neil Postman',
+    yearRead: 2026,
+    url: 'https://www.penguinrandomhouse.com/books/132784/technopoly-by-neil-postman/',
+    cover: '/images/books/technopoly.jpg',
+    alt: 'Technopoly: The Surrender of Culture to Technology by Neil Postman',
+    pages: 240,
+    tags: ['non-fiction', 'technology', 'philosophy'],
+  },
+  {
     title:
       'Our Minds Under Siege - How to Avoid Being Manipulated in the Age of Artificial Intelligence',
     author: 'Bruno Giussani',
