@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BookShelf from '../../components/BookShelf.astro'
+import { Image } from 'astro:assets'
+import Books from '../../data/books.js'
+import LibraryYears from '../../data/library-years.js'
+
+export function getStaticPaths() {
+  return Object.entries(LibraryYears).map(([year, config]) => ({
+    params: { year },
+    props: { config },
+  }))
+}
+
+const { year } = Astro.params
+const { config } = Astro.props
+
+const books = Books.filter((book) => String(book.yearRead) === year)
+
+// Every book's first tag is its genre (fiction or non-fiction); the tags after
+// it are its themes.
+const GENRES = ['fiction', 'non-fiction']
+
+const themes = new Set(
+  books.flatMap((book) => book.tags.filter((t) => !GENRES.includes(t))),
+)
+
+const totalPages = books.reduce((sum, book) => sum + (book.pages || 0), 0)
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+const stats = [
+  [books.length, 'books'],
+  [totalPages.toLocaleString('en'), 'pages'],
+  [Math.round(totalPages / (books.length || 1)), 'pages per book'],
+  [themes.size, 'themes'],
+]
+
+const title = `Library ${year}`
+const description = `The ${plural(books.length, 'book')} I read in ${year}.`
+---
+
+<Layout
+  title={title}
+  description={description}
+  image={config.banner}
+  imageAlt={config.bannerAlt}
+>
+  <div class="rd">
+    <div class="rd-wrap">
+      <header>
+        <h1
+          class="mt-2 text-3xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100"
+        >
+          {title}
+        </h1>
+        <Image
+          src={config.banner}
+          alt={config.bannerAlt}
+          class="mt-8 flex rounded-xl overflow-hidden w-full"
+        />
+        <div class="rd-stats mt-8">
+          {
+            stats.map(([value, label]) => (
+              <div class="rd-stat">
+                <b>{value}</b>
+                <span>{label}</span>
+              </div>
+            ))
+          }
+        </div>
+      </header>
+
+      <div class="mt-8">
+        <BookShelf books={books} />
+      </div>
+    </div>
+  </div>
+</Layout>
