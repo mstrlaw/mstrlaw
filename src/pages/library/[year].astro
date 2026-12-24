@@ -27,7 +27,7 @@ const themes = new Set(
 
 const totalPages = books.reduce((sum, book) => sum + (book.pages || 0), 0)
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+const plural = (n, word) => `${word}${n === 1 ? '' : 's'}`
 const stats = [
   [books.length, 'books'],
   [totalPages.toLocaleString('en'), 'pages'],
