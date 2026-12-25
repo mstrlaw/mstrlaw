@@ -1,51 +1,50 @@
 {
-  "lastUpdated": "2026-12-24T14:16:10.404Z",
+  "lastUpdated": "2026-12-25T03:22:28.473Z",
   "statuses": [
     {
-      "id": "117818944294846718",
-      "type": "post",
-      "url": "https://mastodon.social/@mstrlaw/117818944294846718",
-      "createdAt": "2026-12-20T13:46:58.566Z",
-      "excerpt": "Got offered a Kobo eReader a year ago and since then I've used the included Instapaper app to read online articles, posts, news. As a way to spend less time on the phone/computer.…",
-      "author": null,
-      "media": null,
-      "counts": {
-        "replies": 0,
-        "reblogs": 0,
-        "favourites": 1
-      }
-    },
-    {
-      "id": "117736131925797986",
-      "type": "post",
-      "url": "https://mastodon.social/@mstrlaw/117736131925797986",
-      "createdAt": "2026-12-05T22:46:42.106Z",
-      "excerpt": "Check out this little urban rooster strolling in Lisbon. #animals #lisboa #lisbon #portugal #urbanphotography",
-      "author": null,
-      "media": {
-        "url": "https://files.mastodon.social/media_attachments/files/117/736/131/633/062/569/small/3a3ba7e8d2a34635.jpeg",
-        "alt": "A brown rooster stands on an asphalt street in front of a row of colorful buildings with yellow and terracotta facades and traditional balconies.",
-        "width": 415,
-        "height": 554
+      "id": "117842764495623892",
+      "type": "boost",
+      "url": "https://mastodon.social/@claesdevreese/117841025014852743",
+      "createdAt": "2026-12-24T18:44:45.988Z",
+      "excerpt": "🔥 Breaking from the Netherlands : Meta glasses are banned from being sold in the Netherlands, an Amsterdam judge rules just now. The glasses too easily violate privacy. The ban…",
+      "author": {
+        "acct": "claesdevreese",
+        "displayName": "Claes de Vreese ☑️",
+        "url": "https://mastodon.social/@claesdevreese"
       },
+      "media": null,
       "counts": {
-        "replies": 0,
-        "reblogs": 0,
-        "favourites": 2
+        "replies": 33,
+        "reblogs": 616,
+        "favourites": 762
       }
     },
     {
-      "id": "117722635397598247",
+      "id": "117842761620379164",
       "type": "post",
-      "url": "https://mastodon.social/@mstrlaw/117722635397598247",
-      "createdAt": "2026-12-03T13:34:21.414Z",
-      "excerpt": "RE: https://mstdn.social/@criticalfuturetech/117722615824127639 Did you know there are now at least 7 million Meta Glasses out in the wild? All capable of invading our public…",
+      "url": "https://mastodon.social/@mstrlaw/117842761620379164",
+      "createdAt": "2026-12-24T18:44:02.119Z",
+      "excerpt": "All other books are great but I'll do a final mention for \"Our Minds Under Siege\" by Bruno Giussani . It's split in two parts: first, an analysis on the problems we currently face…",
       "author": null,
       "media": null,
       "counts": {
         "replies": 0,
-        "reblogs": 2,
-        "favourites": 3
+        "reblogs": 0,
+        "favourites": 0
+      }
+    },
+    {
+      "id": "117842719569584387",
+      "type": "post",
+      "url": "https://mastodon.social/@mstrlaw/117842719569584387",
+      "createdAt": "2026-12-24T18:33:20.463Z",
+      "excerpt": "\"Blood in the Machine\" by @brianmerchant is a nice follow up read to Beckert's \"Capitalism\" as it's tech-centric and tech-critical, zooming in on the historical period of the…",
+      "author": null,
+      "media": null,
+      "counts": {
+        "replies": 0,
+        "reblogs": 0,
+        "favourites": 0
       }
     }
   ]
