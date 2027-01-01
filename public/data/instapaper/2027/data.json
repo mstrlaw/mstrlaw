@@ -1,0 +1,942 @@
+{
+  "01": {
+    "01": [
+      {
+        "id": 2070202716,
+        "url": "https://www.bloomberg.com/news/articles/2026-12-24/kim-s-arms-pipeline-to-putin-dries-up-as-ukraine-war-shifts",
+        "title": "North Korea’s Arms Pipeline to Russia Dries Up",
+        "description": "",
+        "time_added": 1798738812,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2069931010,
+        "url": "https://www.cnn.com/2026/12/30/business/meta-ai-chief-alexandr-wang-apology-hnk",
+        "title": "Meta AI chief apologizes after using a slur to describe ‘stupid’ humans | CNN Business",
+        "description": "",
+        "time_added": 1798644555,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2069929972,
+        "url": "https://www.euronews.com/2026/12/30/social-media-bans-children-european-countries-restrictions-2027",
+        "title": "Which European countries will ban children from social media in 2027?",
+        "description": "",
+        "time_added": 1798644263,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2069110708,
+        "url": "https://www.theverge.com/ai-artificial-intelligence/977623/mark-zuckerberg-ai-manifesto-dim-vision",
+        "title": "Mark Zuckerberg doesn’t understand how to live",
+        "description": "",
+        "time_added": 1798451080,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2067398992,
+        "url": "https://www.jornaldenegocios.pt/economia/conjuntura/detalhe/bdp-acompanha-ciberataque-na-cgd-e-sugere-que-pessoas-tenham-dinheiro-em-casa",
+        "title": "BdP acompanha ciberataque na CGD e sugere que pessoas tenham dinheiro em casa",
+        "description": "",
+        "time_added": 1797877765,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2067113563,
+        "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+        "title": "Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China",
+        "description": "",
+        "time_added": 1797773143,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2067111864,
+        "url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
+        "title": "Anatomy of Apple's Personal Knowledge Graph — Eighth Rank",
+        "description": "",
+        "time_added": 1797772415,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2067101766,
+        "url": "https://lessig.substack.com/p/the-right-to-read-in-the-age-of-ai",
+        "title": "The Right to Read in the Age of AI",
+        "description": "",
+        "time_added": 1797768736,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2066912267,
+        "url": "https://www.ft.com/content/c8957bce-8be5-4fad-8567-1c4384f098da?syn-25a6b1a6=1",
+        "title": "How AI is warping the job market for software developers",
+        "description": "",
+        "time_added": 1797694975,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2066850874,
+        "url": "https://futurism.com/artificial-intelligence/gym-goers-horrified-ai-nudes",
+        "title": "Gym Goers Horrified After Discovering Cache of AI-Generated Nudes Made Using Their Security Footage",
+        "description": "",
+        "time_added": 1797679185,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2065672896,
+        "url": "https://www.euronews.com/2026/12/15/putin-tuned-out-from-g20-plenary-after-about-half-an-hour-kremlin-says",
+        "title": "Putin left G20 plenary after 'about half an hour,' Kremlin says",
+        "description": "",
+        "time_added": 1797360044,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2065526931,
+        "url": "https://magazine.catapult.co/how-to/stories/do-you-want-to-be-known-for-your-writing-or-for-your-swift-email-responses",
+        "title": "Do You Want to Be Known For Your Writing, or For Your Swift Email Responses?",
+        "description": "",
+        "time_added": 1797324476,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2065320765,
+        "url": "https://expresso.pt/geracao-e/2026-12-08-ja-posso-falar-com-o-meu-neto-maria-joao-martins-de-viseu-escolhida-pela-unesco-entre-6800-candidatos-por-ensinar-ia.-e-ja-une-geracoes-41cceac7?utm_medium=Social&utm_source=LinkedIn",
+        "title": "“Já posso falar com o meu neto”: Maria João Martins, de Viseu, foi escolhida pela UNESCO entre 6800 candidatos por ensinar IA e isso já une gerações",
+        "description": "",
+        "time_added": 1797260565,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2063936022,
+        "url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
+        "title": "AI made me quit my developer career | Articles | Francesco Schwarz",
+        "description": "",
+        "time_added": 1796814432,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2063622946,
+        "url": "https://thegrayzone.com/2026/11/28/meta-tiktok-eu-sponsoring-ai-tools-to-detect-anti-israel-speech/",
+        "title": "Meta, TikTok, EU sponsoring AI tools to detect anti-Israel speech - The Grayzone",
+        "description": "",
+        "time_added": 1796728216,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2062697326,
+        "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/",
+        "title": "Why Aren't We Working Less?",
+        "description": "",
+        "time_added": 1796407195,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2062693180,
+        "url": "https://www.politico.eu/article/european-and-us-tech-lobbies-join-forces-to-block-eu-tech-tax/",
+        "title": "European and US tech lobbies join forces to block EU digital tax",
+        "description": "",
+        "time_added": 1796406335,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2062564900,
+        "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai",
+        "title": "Intellectual Debt After Generative AI | NOEMA",
+        "description": "",
+        "time_added": 1796383529,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2062284002,
+        "url": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
+        "title": "Stop It. Just Stop It.",
+        "description": "",
+        "time_added": 1796309486,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2062051955,
+        "url": "https://www.freepressjournal.in/bhopal/41-year-old-german-it-engineer-found-dead-inside-locked-room-in-bhopal-police-probe-circumstances-and-possible-marital-discord",
+        "title": "41-Year-Old German IT Engineer Found Dead Inside Locked Room In Bhopal, Police Probe Circumstances And Possible Marital Discord",
+        "description": "",
+        "time_added": 1796261976,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2061951952,
+        "url": "https://www.euronews.com/2026/12/02/why-is-john-waynes-name-going-to-be-scrubbed-from-california-airport",
+        "title": "Why is John Wayne’s name going to be scrubbed from California airport?",
+        "description": "",
+        "time_added": 1796235353,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2061951453,
+        "url": "https://www.theverge.com/tech/1048839/mastodon-redesign-5-update",
+        "title": "Mastodon launches a big update with pop-out composer and a visual refresh",
+        "description": "",
+        "time_added": 1796235234,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2061388972,
+        "url": "https://www.tbray.org/ongoing/When/202x/2026/11/24/Can-AI-Be-Ethical",
+        "title": "Can AI Be Made Ethical?",
+        "description": "",
+        "time_added": 1796049055,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2061388792,
+        "url": "https://uxpsychology.substack.com/p/who-speaks-up-for-the-user?utm_campaign=post&utm_medium=web",
+        "title": "Who Speaks Up for the User?",
+        "description": "",
+        "time_added": 1796049010,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2061150100,
+        "url": "https://shifter.pt/2026/11/shifter-13-anos-de-um-castelo-de-areia/",
+        "title": "Shifter: 13 anos de um castelo de areia",
+        "description": "",
+        "time_added": 1795952879,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2061146529,
+        "url": "https://english.elpais.com/climate/2026-11-26/the-climate-crisis-is-forcing-thousands-of-europeans-from-their-homes.html",
+        "title": "The climate crisis is forcing thousands of Europeans from their homes",
+        "description": "",
+        "time_added": 1795951247,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2060619053,
+        "url": "https://lia.mg/posts/measuring-company-culture-with-slack-emoji/",
+        "title": "Company Culture = Slack Emoji ÷ √Headcount",
+        "description": "",
+        "time_added": 1795779524,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2060422787,
+        "url": "https://www.techspot.com/news/114711-1password-confirms-data-breach-after-hacker-compromises-employee.html",
+        "title": "1Password confirms data breach after hacker compromises employee's GitHub account",
+        "description": "",
+        "time_added": 1795716682,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2059889209,
+        "url": "https://markstouse.substack.com/p/productivity-is-not-roi-and-that?utm_campaign=post&utm_medium=web",
+        "title": "Productivity Is Not ROI — And That Confusion Is About to Get Expensive",
+        "description": "",
+        "time_added": 1795552477,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2059495736,
+        "url": "https://www.off-investigation.fr/presidentielle-2027-christine-lagarde-mirage-une-oligarchie-a-bout-de-souffle/",
+        "title": "Christine Lagarde, mirage d’une oligarchie à bout de souffle",
+        "description": "",
+        "time_added": 1795444055,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2059444731,
+        "url": "https://www.oreilly.com/radar/what-happened-to-silicon-valley/",
+        "title": "What Happened to Silicon Valley?",
+        "description": "",
+        "time_added": 1795431672,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2059442609,
+        "url": "https://www.audubon.org/magazine/birds-of-gta-6-field-guide-vice-city-wildlife",
+        "title": "I Tracked Down All 60 Birds in GTA 6: A Birder’s Guide to Vice City’s Wildlife",
+        "description": "",
+        "time_added": 1795430993,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2059441669,
+        "url": "https://kottke.org/17/06/if-you-cant-explain-something-in-simple-terms-you-dont-understand-it",
+        "title": "If you can’t explain something in simple terms, you don’t understand it",
+        "description": "",
+        "time_added": 1795430698,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2053139331,
+        "url": "https://www.bbc.co.uk/news/articles/c6z7x8214np7o",
+        "title": "'Painful' years ahead, think tanks warn, as living standards set to fall",
+        "description": "",
+        "time_added": 1793295683,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2053128279,
+        "url": "https://martinfowler.com/bliki/LLM-Voice.html",
+        "title": "bliki: LLM Voice",
+        "description": "",
+        "time_added": 1793293021,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2053047078,
+        "url": "https://www.theguardian.com/us-news/2026/oct/28/homeland-security-data-leak",
+        "title": "Non-profit group leaks data of more than 40,000 homeland security workers",
+        "description": "",
+        "time_added": 1793276916,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2052737253,
+        "url": "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/",
+        "title": "Hunger beats tenure: Advice for junior engineers",
+        "description": "",
+        "time_added": 1793185092,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2042444951,
+        "url": "https://untranslatedjp.substack.com/p/japans-book-scene-is-quietly-moving",
+        "title": "Japan's book scene is quietly moving from bookstores to libraries",
+        "description": "",
+        "time_added": 1789721662,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2042278896,
+        "url": "https://www.cio.com/article/4190086/the-rise-of-the-product-engineer-how-ai-is-reshaping-modern-tech-teams.html",
+        "title": "The rise of the product engineer: How AI is reshaping modern tech teams",
+        "description": "",
+        "time_added": 1789661604,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2041779668,
+        "url": "https://www.theverge.com/gadgets/995449/light-phone-uber-lyft-rideshare-app",
+        "title": "Now Light’s minimalist phone can easily call an Uber",
+        "description": "",
+        "time_added": 1789500819,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2041626429,
+        "url": "https://www.themarginalian.org/2022/11/14/alhazen-truth/",
+        "title": "The First Scientist’s Guide to Truth: Alhazen on Critical Thinking",
+        "description": "",
+        "time_added": 1789461148,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2040579211,
+        "url": "https://www.axios.com/2026/09/10/ai-anthropic-warning-humanity",
+        "title": "We're living in an AI twilight zone",
+        "description": "",
+        "time_added": 1789063846,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2038587335,
+        "url": "https://agentsofinfluence.substack.com/p/suddenly-foreign-influence-research",
+        "title": "Suddenly, Foreign Influence Research Is Good Again",
+        "description": "",
+        "time_added": 1788378329,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2040006539,
+        "url": "https://emilygorcenski.com/post/our-age-of-silicon-is-collapsing/",
+        "title": "Our Age of Silicon is Collapsing · EmilyGorcenski.com",
+        "description": "",
+        "time_added": 1788886979,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2039694977,
+        "url": "https://www.huffpost.com/entry/james-talarico-responds-to-trump-nicknames_n_6a9e42a9e4b00f094b1a693e",
+        "title": "James Talarico Has A No-Nonsense Response To Trump’s ‘Talafreako’ Taunts",
+        "description": "",
+        "time_added": 1788794531,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2039694502,
+        "url": "https://www.theguardian.com/politics/2026/sep/07/patriot-platform-far-right-group-dover-portsmouth",
+        "title": "Who are Patriot Platform, the far-right group that descended on Dover and Portsmouth?",
+        "description": "",
+        "time_added": 1788794382,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2039365430,
+        "url": "https://www.independent.co.uk/climate-change/el-nino-uk-climate-asia-africa-aid-b3044757.html",
+        "title": "The charts that show the havoc El Nino is set to wreck across the world",
+        "description": "",
+        "time_added": 1788650404,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2039086491,
+        "url": "https://www.smh.com.au/environment/climate-change/the-world-made-a-covenant-with-the-future-and-we-broke-it-20260903-p60u00.html",
+        "title": "The world made a ‘covenant with the future’ – and we broke it",
+        "description": "",
+        "time_added": 1788540984,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2039084742,
+        "url": "https://9to5mac.com/2026/09/03/apple-will-launch-six-major-new-products-next-week-heres-whats-coming/",
+        "title": "Apple will launch six major new products next week, here’s what’s coming - 9to5Mac",
+        "description": "",
+        "time_added": 1788540456,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2039084703,
+        "url": "https://9to5mac.com/2026/07/24/iphone-ultra-is-coming-six-new-features-in-apples-top-tier-model/",
+        "title": "iPhone Ultra is coming: Six new features in Apple’s top-tier model - 9to5Mac",
+        "description": "",
+        "time_added": 1788540447,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2038438633,
+        "url": "https://www.nytimes.com/2026/09/01/opinion/world-order-international-relations.html?unlocked_article_code=1.91A.g7vT._xewNCiv7FXy&smid=re-nytopinion",
+        "title": "A New World Order Is Coming. We Aren’t Ready.",
+        "description": "",
+        "time_added": 1788338348,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2038438608,
+        "url": "https://www.theatlantic.com/books/2026/08/silicon-valley-science-fiction-jill-lepore-book-review/688467/",
+        "title": "We Are Living in the Fantasy World of 13-Year-Old Boys",
+        "description": "",
+        "time_added": 1788338337,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2038438590,
+        "url": "https://www.vanityfair.com/story/ed-zitron-ai-skeptic-openai",
+        "title": "He Did Tech PR. Now He Rails Against AI for a Living.",
+        "description": "",
+        "time_added": 1788338329,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2038036806,
+        "url": "https://www.france24.com/en/europe/20260831-spanish-pm-sanchez-says-israel-and-russia-spread-disinformation-on-ceuta-migrant-crisis",
+        "title": "Spanish PM Sanchez says Israel and Russia spread disinformation on Ceuta migrant crisis",
+        "description": "",
+        "time_added": 1788197808,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2036302800,
+        "url": "https://newsletter.pragmaticengineer.com/p/from-chrome-devtools-to-ai-engineering",
+        "title": "From Chrome DevTools to AI Engineering, with Addy Osmani",
+        "description": "",
+        "time_added": 1787563795,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2034957841,
+        "url": "https://www.cnbc.com/2026/08/18/ai-tech-rally-correction-economists.html",
+        "title": "'Worrisome': AI is driving a looming market correction, central bank economists warn",
+        "description": "",
+        "time_added": 1787071253,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2036314571,
+        "url": "https://www.theguardian.com/technology/2026/aug/23/ai-debt-bomb-crisis",
+        "title": "An AI ‘debt bomb’ crisis? No. This isn’t Enron 2.0 | Gene Marks",
+        "description": "",
+        "time_added": 1787567951,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2036314176,
+        "url": "https://www.euronews.com/next/2026/08/24/from-ipods-to-wired-headphones-why-more-gen-zers-are-picking-retro-tech",
+        "title": "The rise of retro tech among Gen Zers",
+        "description": "",
+        "time_added": 1787567764,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2035407577,
+        "url": "https://www.axios.com/2026/08/19/stripe-payments-openrouter-singularity",
+        "title": "Scoop: Stripe says \"the singularity\" has begun",
+        "description": "",
+        "time_added": 1787225603,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2034929783,
+        "url": "https://responsiblestatecraft.org/israel-influence-chatgpt/",
+        "title": "Israel creates fake think tank in likely attempt to dupe AI chatbots",
+        "description": "",
+        "time_added": 1787063393,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2034929749,
+        "url": "https://www.jpost.com/israel-news/article-905737",
+        "title": "Itamar Ben-Gvir: Israel must kill 30-40 Gazans nightly, they ‘are not worthy of life' | The Jerusalem Post",
+        "description": "",
+        "time_added": 1787063383,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2033689861,
+        "url": "https://blog.florianherrengt.com/ai-removing-middle-class-software-engineering.html",
+        "title": "AI is removing the middle class of software engineering",
+        "description": "",
+        "time_added": 1786605195,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2033481835,
+        "url": "https://arstechnica.com/science/2026/08/tracking-extreme-heat-by-the-hour-makes-climate-change-seem-even-worse/",
+        "title": "Tracking extreme heat by the hour makes climate change seem even worse",
+        "description": "",
+        "time_added": 1786537140,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2033481036,
+        "url": "https://www.theguardian.com/commentisfree/2026/aug/12/openai-anthropic-ai-models",
+        "title": "If the markets reject OpenAI and Anthropic, the US should nationalize them | Bruce Schneier and Nathan E Sanders",
+        "description": "",
+        "time_added": 1786536932,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2033348889,
+        "url": "https://pluralistic.net/2026/08/11/tragedy-of-the-commoners/",
+        "title": "Pluralistic: Surveillance vs guillotines (11 Aug 2026) – Pluralistic: Daily links from Cory Doctorow",
+        "description": "",
+        "time_added": 1786482287,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2033300427,
+        "url": "https://www.motherjones.com/politics/2026/08/cyberselfish-paulina-borsook/",
+        "title": "A Tech Prophet Finally Gets Her Second Coming",
+        "description": "",
+        "time_added": 1786466792,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2033294448,
+        "url": "https://thewalrus.ca/google-search-is-dying/",
+        "title": "Google Search Is Dying. What Comes Next Is Worse",
+        "description": "",
+        "time_added": 1786465324,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2033284906,
+        "url": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
+        "title": "How Claude marks AI-generated content | Claude Help Center",
+        "description": "When a supported Claude model generates text, it weaves an imperceptible watermark directly into the text itself. You won’t see it, and it doesn’t change the meaning, quality, or readability of Claude’s response.",
+        "time_added": 1786462414,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2030362795,
+        "url": "https://open.substack.com/pub/cutlefish/p/tbm-433-the-border-collie-faustian?utm_campaign=post&utm_medium=web",
+        "title": "TBM 433: The Border Collie Faustian Bargain",
+        "description": "",
+        "time_added": 1785394020,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2030362990,
+        "url": "https://techcrunch.com/2026/07/25/librarians-are-hosting-viral-avoiding-ai-workshops-for-people-who-are-fed-up-with-big-tech/",
+        "title": "Librarians are hosting viral 'Avoiding AI' workshops for people who are fed up with Big Tech | TechCrunch",
+        "description": "",
+        "time_added": 1785394100,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2031707648,
+        "url": "https://finance.yahoo.com/markets/stocks/articles/ray-dalio-ai-bubble-nearing-070000246.html",
+        "title": "Ray Dalio on the AI bubble nearing 1929, 2000 levels and the lesson people always forget: ‘Wealth is not the same as money’",
+        "description": "",
+        "time_added": 1785862490,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2031578937,
+        "url": "https://www.euronews.com/my-europe/2026/08/04/extreme-heat-grips-southern-europe-as-spain-sends-toxic-alerts-and-france-shuts-reactors",
+        "title": "Extreme heat continues to grip Southern Europe",
+        "description": "",
+        "time_added": 1785826131,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2031441509,
+        "url": "https://amplitude.com/3x",
+        "title": "Speedrunning Software — Amplitude EPD × AI",
+        "description": "",
+        "time_added": 1785769385,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2024956958,
+        "url": "https://www.scientificamerican.com/article/chaotic-pigeons-are-helping-redefine-what-we-know-about-learning/",
+        "title": "Pigeons live ‘at the edge of chaos,’ researchers confirm",
+        "description": "",
+        "time_added": 1783359063,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2024956342,
+        "url": "https://theconversation.com/heatwaves-expert-tips-on-redesigning-uk-homes-to-cope-with-hotter-temperatures-286103",
+        "title": "Heatwaves: expert tips on redesigning UK homes to cope with hotter temperatures",
+        "description": "",
+        "time_added": 1783358873,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2024954616,
+        "url": "https://www.theguardian.com/commentisfree/2026/jul/06/trump-administration-democracy-resistance",
+        "title": "Trump is a danger to US democracy. But the resistance is working | Kenneth Roth",
+        "description": "",
+        "time_added": 1783358246,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2024949121,
+        "url": "https://www.theregister.com/security/2026/07/01/red-teamers-turned-claude-desktop-into-a-double-agent-to-do-their-evil-bidding/5264692",
+        "title": "Red teamers turned Claude Desktop into a double agent to do their evil bidding",
+        "description": "",
+        "time_added": 1783356597,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2024845503,
+        "url": "https://www.theatlantic.com/ideas/2026/06/ai-open-ai-anthropic/687689/",
+        "title": "The People Who Will Thrive in the AI Age",
+        "description": "",
+        "time_added": 1783328036,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2024736795,
+        "url": "https://pluralistic.net/2026/06/27/zuckerstreisand-2/",
+        "title": "Pluralistic: Zuckerberg’s increasingly bizarre war on whistleblowers (27 Jun 2026) – Pluralistic: Daily links from Cory Doctorow",
+        "description": "",
+        "time_added": 1783273910,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2024655675,
+        "url": "https://sicnoticias.pt/meteorologia/2026-07-03-el-nino-sera-forte-e-vai-evoluir-rapidamente-nos-proximos-meses-2cc808e9",
+        "title": "El Niño será \"forte\" e vai evoluir rapidamente nos próximos meses",
+        "description": "",
+        "time_added": 1783242723,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2023649381,
+        "url": "https://www.msn.com/en-us/autos/news/elon-musk-demands-single-doge-death-example-then-goes-silent-when-given-the-body-count/ar-AA26NSX0?cvid=6a4309c4c6ec44c3b896506220f1bebe&ocid=hpmsn",
+        "title": "Elon Musk demands 'single' DOGE death example — then goes silent when given the body count",
+        "description": "",
+        "time_added": 1782843858,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2023622361,
+        "url": "https://thomaswc.com/blog/the_return_of_aop.html",
+        "title": "The Return of Aspect Oriented Programming",
+        "description": "",
+        "time_added": 1782836210,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2023324444,
+        "url": "https://apnews.com/article/kara-swisher-pivot-podcast-politics-election-2028-3bf10c88fdaef1142ad2d8e6e9faf648",
+        "title": "Kara Swisher took Silicon Valley by force. Now she's eyeing influence in the 2028 campaign",
+        "description": "",
+        "time_added": 1782736112,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2023275830,
+        "url": "https://snarfed.org/2025-07-29_bridging-vs-cross-posting",
+        "title": "Bridging vs cross-posting",
+        "description": "",
+        "time_added": 1782720276,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2023270553,
+        "url": "https://www.nytimes.com/2026/06/29/opinion/ai-economy-affordability.html",
+        "title": "The Generational Force Hollowing Out the Economy",
+        "description": "",
+        "time_added": 1782717951,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2022818042,
+        "url": "https://www.newscientist.com/article/2531853-if-you-arent-terrified-by-this-heatwave-you-should-be/",
+        "title": "If you aren't terrified by this heatwave, you should be",
+        "description": "",
+        "time_added": 1782504330,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2021582080,
+        "url": "https://www.theguardian.com/technology/2026/jun/20/europe-sleepwalking-ai-disaster-us-china",
+        "title": "As the US and China surge ahead, is Europe sleepwalking into AI disaster?",
+        "description": "",
+        "time_added": 1782047046,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2021349800,
+        "url": "https://www.theescapenewsletter.com/p/the-airpods-effect",
+        "title": "The AirPods Effect",
+        "description": "",
+        "time_added": 1781941283,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2021350115,
+        "url": "https://rbelmont.mameworld.info/?p=1725",
+        "title": "Arbee's WIP Emporium » I need your clothes, your boots, and your motorcycle",
+        "description": "",
+        "time_added": 1781941401,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2021348618,
+        "url": "https://shiftmag.dev/ctos-agree-cognitive-debt-is-the-new-technical-debt-10229/",
+        "title": "AI in Engineering Teams: ROI, Code Review, and Hiring",
+        "description": "",
+        "time_added": 1781940765,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2021349280,
+        "url": "https://techcrunch.com/2026/06/19/he-made-your-free-video-player-run-smoothly-now-hes-doing-that-for-robots/",
+        "title": "He made your free video player run smoothly. Now he's doing that for robots. | TechCrunch",
+        "description": "",
+        "time_added": 1781941070,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2021349760,
+        "url": "https://newsletter.kentbeck.com/p/hey-n00b-we-didnt-hire-you-to-complete",
+        "title": "Hey, N00b, We Didn't Hire You to Complete Tasks",
+        "description": "",
+        "time_added": 1781941271,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020729303,
+        "url": "https://charitydotwtf.substack.com/p/ai-demands-more-engineering-discipline",
+        "title": "AI demands more engineering discipline. Not less",
+        "description": "",
+        "time_added": 1781770546,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020726916,
+        "url": "https://www.abrilabril.pt/nacional/startup-que-recebeu-133-milhoes-de-euros-do-prr-abriu-falencia",
+        "title": "Startup que recebeu 13,3 milhões de euros do PRR abriu falência",
+        "description": "",
+        "time_added": 1781769384,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020723287,
+        "url": "https://techpolicy.press/alex-stamos-on-why-the-us-should-lift-its-fable-and-mythos-export-ban",
+        "title": "Alex Stamos on Why the US Should Lift Its Fable and Mythos Export Ban",
+        "description": "",
+        "time_added": 1781767881,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020334914,
+        "url": "https://gmalandrakis.com/writings/ad-economicum.html",
+        "title": "Peopleless economy? Terrifyingly enough, not technically impossible",
+        "description": "",
+        "time_added": 1781620046,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020287417,
+        "url": "https://roman.pt/posts/linkedin-backdoor/",
+        "title": "A backdoor in a LinkedIn job offer",
+        "description": "",
+        "time_added": 1781607920,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020255574,
+        "url": "https://paulkrugman.substack.com/p/meet-the-new-bosses-worse-than-the?r=9fn0u&utm_campaign=post-expanded-share&utm_medium=web&triedRedirect=true",
+        "title": "Meet the New Bosses, Worse Than the Old Bosses",
+        "description": "",
+        "time_added": 1781595464,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020127562,
+        "url": "https://craphound.com/news/2026/06/14/the-world-has-moved-on/",
+        "title": "The world has moved on | Cory Doctorow's craphound.com",
+        "description": "",
+        "time_added": 1781543005,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2020058843,
+        "url": "https://www.theguardian.com/environment/2026/jun/15/weather-tracker-sahara-heatwave-temperatures-europe-australia",
+        "title": "Weather tracker: Saharan heat to send temperatures soaring across Europe",
+        "description": "",
+        "time_added": 1781524711,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2019718464,
+        "url": "https://techcrunch.com/2026/06/12/anthropics-safety-warnings-may-have-just-backfired-the-government-has-pulled-the-plug-on-its-most-powerful-ai/",
+        "title": "Anthropic's safety warnings may have just backfired — the government has pulled the plug on its most powerful AI | TechCrunch",
+        "description": "",
+        "time_added": 1781353102,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 2019716030,
+        "url": "https://www.euractiv.com/news/anthropic-blocks-all-mythos-access-after-us-order-to-cut-off-non-citizens/",
+        "title": "Anthropic blocks all Mythos access after US order to cut off non-citizens | Euractiv",
+        "description": "",
+        "time_added": 1781352709,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 1987026460,
+        "url": "https://simonwillison.net/guides/agentic-engineering-patterns/hoard-things-you-know-how-to-do/",
+        "title": "Hoard things you know how to do - Agentic Engineering Patterns",
+        "description": "https://tools.simonwillison.net/ocr",
+        "time_added": 1772621040,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      },
+      {
+        "id": 1987020635,
+        "url": "https://www.democracydocket.com/news-alerts/texas-democratic-voters-scramble-to-find-polling-place-amid-precinct-voting-switch/",
+        "title": "Democratic voters in Texas scramble to find polling place amid GOP-driven switch",
+        "description": "",
+        "time_added": 1772620016,
+        "progress": 0,
+        "progress_timestamp": 1798776079
+      }
+    ]
+  }
+}
